@@ -1,0 +1,39 @@
+:root {
+    /*Typography*/
+    --font-headings: "Concert One", sans-serif;
+    --font-main: "Nunito", sans-serif;
+
+    /*Color Theme*/
+    --background: #F8F5EE;
+    --accents: #FFD166;
+    --headings: #1D3557;
+    --cards: #FFFFFF;
+    --text: #252525;
+
+    /* sizes */
+    --font-base: 18px;
+    --small-font: 0.8em;
+    --large-font: 1.2em;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    font-size: var(--font-base);
+    color: var(--text);
+}
+
+span, h1, h2, h3, h4, h5 {
+    font-family: var(--font-headings);
+    font-size: var(--large-font);
+    color: var(--headings);
+}
+
+header {
+    display: flex;
+}
