@@ -1,5 +1,11 @@
 import { loadHeaderFooter } from "./utils.mjs";
+import Pokedex from "./pokedex.mjs";
 
-loadHeaderFooter().catch((error) => {
-    console.error("Error loading header or footer:", error);
-});
+loadHeaderFooter();
+
+const pokedexList = document.querySelector("#pokemon-list");
+
+if (pokedexList) {
+    const pokedex = new Pokedex(pokedexList);
+    pokedex.init();
+}

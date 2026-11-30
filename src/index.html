@@ -26,7 +26,42 @@
 <body>
     <header class="header" id="main-header"></header>
     <main>
+        <div class="hero">
+                <picture class="hero-image">
+                    <source srcset="images/hero-img-large.webp" media="(min-width: 900px)" loading="lazy">
+                    <img src="images/hero-img-small.webp" alt="hero-img" loading="lazy">
+                </picture>
+                <div class="introduction-text">
+                    <h1>Discover. Collect. Explore</h1>
+                    <span>Everything Pokémon, all in one place.</span>
+                    <form id="search-form" class="search-form">
+                        <input type="search" id="search-input" name="search" placeholder="Search pokemon..." aria-label="Search pokemon"
+                            required />
+                        <button type="submit">Search</button>
+                    </form>
+                </div>
+        </div>
 
+        <section class="pokedex">
+            <h2 id="pokedex-heading">Explore the Pokédex</h2>
+
+            <label for="sort-options">Sort:</label>
+            <select name="sort-options" id="sort-options">
+                <option value="pokedex">Pokedex order</option>
+                <option value="A-Z" selected>A-Z</option>
+                <option value="Z-A">Z-A</option>
+            </select>
+
+            <label for="filter">Filter:</label>
+
+            <p>Discover and collect your favourite Pokémon!</p>
+            
+            <div id="pokemon-list" class="pokemon-grid"></div>
+            
+            <p id="pokemon-status" role="status"></p>
+            
+            <button id="load-more" type="button">Load More Pokémon</button>
+        </section>
     </main>
     <footer class="footer" id="main-footer"></footer>
 </body>
