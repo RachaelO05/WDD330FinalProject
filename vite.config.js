@@ -4,6 +4,7 @@ import { defineConfig } from "vite";
 export default defineConfig({
     root: "src",
     envDir: "..",
+    base: "/WDD330FinalProject/",
 
     build: {
         outDir: "../dist",
