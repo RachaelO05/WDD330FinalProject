@@ -17,6 +17,16 @@ export async function loadHeaderFooter() {
     if (header) {
         renderWithTemplate(headerHTML, header);
 
+        const logo = header.querySelector(".logo img");
+
+        if (logo) {
+            logo.src = `${base}images/pokebinder-logo.png`;
+        }
+
+        header.querySelectorAll("nav a[data-page]").forEach(link => {
+            link.href = `${base}${link.dataset.page}`;
+        });
+
         const searchForm = header.querySelector("#search-form");
 
         if (searchForm) {
