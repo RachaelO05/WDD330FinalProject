@@ -330,6 +330,16 @@ nav a {
     transform: translateY(-3px);
 }
 
+.basic-info {
+    display: flex;
+    padding: 2rem;
+    background-color: var(--background);
+}
+
+.pokemon-img, .pokemon-description {
+    padding: 1rem;
+}
+
 
 .footer {
     background-color: var(--headings);

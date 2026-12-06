@@ -22,6 +22,10 @@ export async function getPokemonDetails(nameOrId) {
     );
 }
 
+export async function getPokemonSpecies(id) {
+    return await fetchPokemonData(`pokemon-species/${id}`);
+}
+
 // Fetch a page of Pokémon with their details
 export async function getPokemonPage(limit = 20, offset = 0) {
     const data = await fetchPokemonData(
