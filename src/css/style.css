@@ -5,7 +5,7 @@
 
     /*Color Theme*/
     --background: rgb(248, 245, 238);
-    --accents: #FFD166;
+    --accents: rgb(255, 209, 102);
     --headings: #1D3557;
     --cards: #FFFFFF;
     --text: #252525;
@@ -185,6 +185,19 @@ nav a {
     padding: 1.5rem;
     text-align: center;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+
+    transition: transform 0.2s ease,
+            box-shadow 0.2s ease;
+}
+
+.pokemon-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgb(255, 209, 102, 0.4);
+}
+
+.pokemon-card a {
+    display: block;
+    text-decoration: none;
 }
 
 .pokemon-card__image img {
@@ -332,12 +345,108 @@ nav a {
 
 .basic-info {
     display: flex;
-    padding: 2rem;
+    padding: 5rem;
+    background-color: var(--headings);
+}
+
+.pokemon-img, .pokemon-description {
     background-color: var(--background);
+    margin: 2rem;
+    border: 15px double var(--accents);
+    border-radius: 50px;
+}
+
+.pokemon-img img{
+    display: block;
+    height: 80%;
+    width: auto;
+    justify-self: center;
 }
 
 .pokemon-img, .pokemon-description {
     padding: 1rem;
+    align-items: center;
+    height: 80%;
+}
+
+.pokemon-description {
+    display: block;
+    align-self: center;
+    padding: 2rem;
+}
+
+.info-tab {
+    margin: 1rem 0 1rem 1rem;
+    padding: 0.5rem 1rem;
+    font-size: var(--large-font);
+    background-color: var(--headings);
+    color: var(--cards);
+    border: 1px solid var(--headings);
+    border-radius: 10px;
+}
+
+.info-tab:hover {
+    color: var(--accents);
+}
+
+.stats-grid {
+    display: grid;
+    gap: 1.2rem;
+    padding: 1.5rem;
+}
+
+.stat-row {
+    display: grid;
+    grid-template-columns: 120px 40px 1fr;
+    align-items: center;
+    gap: 1rem;
+}
+
+.stat-name,
+.stat-value {
+    font-family: var(--font-main);
+    font-size: 1rem;
+    color: var(--text);
+    font-weight: bold;
+}
+
+.stat-bar {
+    width: 100%;
+    height: 18px;
+    background-color: #e5e5e5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.stat-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+/* INDIVIDUAL STAT COLOURS */
+.stat-fill--hp {
+    background-color: #78C991;
+}
+
+.stat-fill--attack {
+    background-color: #F4A261;
+}
+
+.stat-fill--defense {
+    background-color: #E9C46A;
+}
+
+.stat-fill--special-attack {
+    background-color: #6390F0;
+}
+
+.stat-fill--special-defense {
+    background-color: #A78BFA;
+}
+
+.stat-fill--speed {
+    background-color: #F28CAB;
 }
 
 

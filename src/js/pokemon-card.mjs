@@ -1,5 +1,9 @@
 export function pokemonCardTemplate(pokemon) {
 
+    //link to information page
+    const pokemonURL =
+        `${import.meta.env.BASE_URL}information-pages/index.html?pokemon=${pokemon.id}`;
+
     // Format the National Pokédex number
     const number = String(pokemon.id).padStart(4, "0");
 
@@ -28,22 +32,22 @@ export function pokemonCardTemplate(pokemon) {
     // Return the complete Pokémon card
     return `
         <article class="pokemon-card">
+            <a href="${pokemonURL}" class="pokemon-card__link">
+                <div class="pokemon-card__image">
+                    ${image
+                ? `<img src="${image}" alt="${name}" loading="lazy">`
+                : `<p>No artwork available</p>`
+                    }
+                </div>
 
-            <div class="pokemon-card__image">
-                ${image
-            ? `<img src="${image}" alt="${name}" loading="lazy">`
-            : `<p>No artwork available</p>`
-        }
-            </div>
+                <p class="pokemon-number">#${number}</p>
 
-            <p class="pokemon-number">#${number}</p>
+                <h3>${name}</h3>
 
-            <h3>${name}</h3>
-
-            <div class="pokemon-types">
-                ${types}
-            </div>
-
+                <div class="pokemon-types">
+                    ${types}
+                </div>
+            </a>        
         </article>
     `;
 }
