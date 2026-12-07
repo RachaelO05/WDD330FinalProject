@@ -534,6 +534,11 @@ nav a {
     transform: translateY(-3px);
 }
 
+.trading-card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+
 .wishlist-heart-row {
     display: flex;
     justify-content: flex-end;
