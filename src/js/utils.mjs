@@ -1,15 +1,17 @@
-// Find an element.
 export function qs(selector, parent = document) {
     return parent.querySelector(selector);
 }
 
 export async function loadHeaderFooter() {
-    const base = import.meta.env.BASE_URL;
+    const basePath = import.meta.env.BASE_URL;
 
-    const [headerHTML, footerHTML] = await Promise.all([
-        loadTemplate(`${base}partials/header.html`),
-        loadTemplate(`${base}partials/footer.html`),
-    ]);
+    const headerHTML = await loadTemplate(
+        `${basePath}partials/header.html`
+    );
+
+    const footerHTML = await loadTemplate(
+        `${basePath}partials/footer.html`
+    );
 
     const header = qs("#main-header");
     const footer = qs("#main-footer");
@@ -17,30 +19,18 @@ export async function loadHeaderFooter() {
     if (header) {
         renderWithTemplate(headerHTML, header);
 
-        const logo = header.querySelector(".logo img");
+        const logoImg = header.querySelector(".logo img");
 
-        if (logo) {
-            logo.src = `${base}images/pokebinder-logo.png`;
+        if (logoImg) {
+            logoImg.src = `${basePath}images/pokebinder-logo.png`;
         }
 
-        header.querySelectorAll("nav a[data-page]").forEach(link => {
-            link.href = `${base}${link.dataset.page}`;
-        });
+        const navigationLinks = header.querySelectorAll("nav a[data-page]");
 
-        const searchForm = header.querySelector("#search-form");
+        for (const navigationLink of navigationLinks) {
+            const pagePath = navigationLink.dataset.page;
 
-        if (searchForm) {
-            searchForm.addEventListener("submit", (event) => {
-                event.preventDefault();
-
-                const searchInput = searchForm.querySelector("#search-input");
-                const searchTerm = searchInput.value.trim();
-
-                if (!searchTerm) return;
-
-                window.location.href =
-                    `${base}information-pages/index.html?search=${encodeURIComponent(searchTerm)}`;
-            });
+            navigationLink.href = `${basePath}${pagePath}`;
         }
     }
     
@@ -49,17 +39,8 @@ export async function loadHeaderFooter() {
     }
 }
 
-export function renderWithTemplate(
-    template,
-    parentElement,
-    data,
-    callback
-) {
-    parentElement.innerHTML = template;
-
-    if (callback) {
-        callback(data);
-    }
+export function renderWithTemplate(templateHTML, targetElement) {
+    targetElement.innerHTML = templateHTML;
 }
 
 export async function loadTemplate(path) {

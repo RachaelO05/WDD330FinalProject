@@ -8,19 +8,31 @@ export function pokemonCardTemplate(pokemon) {
     const number = String(pokemon.id).padStart(4, "0");
 
     // Format the Pokémon name
-    const name = pokemon.name
-        .split("-")
-        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(" ");
+    const nameParts = pokemon.name.split("-");
+
+    const capitalizedWords = nameParts.map(word => {
+        const firstLetter = word.charAt(0).toUpperCase();
+        const remainingLetters = word.slice(1);
+
+        return firstLetter + remainingLetters;
+    });
+
+    const name = capitalizedWords.join(" ");
 
     // Get the official Pokémon artwork
-    const image =
-        pokemon.sprites.other?.["official-artwork"]?.front_default
-        ?? pokemon.sprites.front_default;
+    let image = pokemon.sprites.front_default;
+
+    if (pokemon.sprites.other) {
+        const officialArtwork = pokemon.sprites.other["official-artwork"];
+
+        if (officialArtwork && officialArtwork.front_default) {
+            image = officialArtwork.front_default;
+        }
+    }
 
     // Generate the Pokémon type badges
-    const types = pokemon.types.map(item => {
-        const typeName = item.type.name;
+    const types = pokemon.types.map(pType => {
+        const typeName = pType.type.name;
 
         return `
             <span class="pokemon-type pokemon-type--${typeName}">
@@ -29,15 +41,20 @@ export function pokemonCardTemplate(pokemon) {
         `;
     }).join("");
 
+    let imageHTML;
+
+    if (image) {
+        imageHTML = `<img src="${image}" alt="${name}" loading="lazy">`;
+    } else {
+        imageHTML = `<p>No artwork available</p>`;
+    }
+
     // Return the complete Pokémon card
     return `
         <article class="pokemon-card">
             <a href="${pokemonURL}" class="pokemon-card__link">
                 <div class="pokemon-card__image">
-                    ${image
-                ? `<img src="${image}" alt="${name}" loading="lazy">`
-                : `<p>No artwork available</p>`
-                    }
+                    ${imageHTML}
                 </div>
 
                 <p class="pokemon-number">#${number}</p>

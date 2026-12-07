@@ -9,21 +9,49 @@
     <meta name="description"
         content="Trading cards page for PokeBinder. Displays all trading cards, can be searched, filtered or sorted.">
 
-    <meta property="og:title" content="PokeBinder Home Page">
+    <meta property="og:title" content="PokeBinder Trading Cards Page">
     <meta property="og:description"
         content="Trading cards page for PokeBinder. Displays all trading cards, can be searched, filtered or sorted.">
     <meta property="og:image" content="">
     <meta property="og:url" content="">
     
-    <link rel="icon" href="images/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/images/favicon.ico" sizes="32x32">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Concert+One&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
         rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <script src="/js/main.js" type="module"></script>
 </head>
 <body>
     <header class="header" id="main-header"></header>
+    <main>
+        <section class="trading-cards-page" id="trading-cards-page">
+        
+            <h1>Explore Pokémon Trading Cards</h1>
+        
+            <p>Browse and discover your favourite Pokémon trading cards!</p>
+        
+            <form id="search-form" class="search-form">
+                <input type="search" id="search-input" name="search" placeholder="Search trading cards..."
+                    aria-label="Search trading cards">
+                <button type="submit">Search</button>
+            </form>
+        
+            <div id="trading-card-grid" class="trading-card-grid"></div>
+        
+            <p id="trading-card-status" role="status"></p>
+        
+            <button id="load-more-cards" type="button" hidden>
+                Load More Cards
+            </button>
+        
+        </section>
+    </main>
+    <footer class="footer" id="main-footer"></footer>
 </body>
 </html>

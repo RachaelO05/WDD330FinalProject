@@ -1,13 +1,13 @@
-import { getPokemonDetails, getPokemonSpecies } from "./api.mjs";
+import { getPokemonDetails, getPokemonSpecies, getAbilityDetails, getEvolutionChain } from "./api.mjs";
 
 export default class PokemonDetails {
 
     async init() {
         this.setupTabs();
 
-        const params = new URLSearchParams(window.location.search);
+        const urlParams = new URLSearchParams(window.location.search);
 
-        const pokemonId = params.get("pokemon");
+        const pokemonId = urlParams.get("pokemon");
 
         const status = document.querySelector("#pokemon-status");
 
@@ -17,15 +17,16 @@ export default class PokemonDetails {
         }
 
         try {
-            const pokemon = await getPokemonDetails(pokemonId);
+            const pokemonDetails = await getPokemonDetails(pokemonId);
 
-            this.renderBasicInfo(pokemon);
-            this.renderStats(pokemon);
+            this.renderBasicInfo(pokemonDetails);
+            this.renderStats(pokemonDetails);
+            await this.renderAbilities(pokemonDetails);
 
-            const species = await getPokemonSpecies(pokemon.id);
+            const pokemonSpecies = await getPokemonSpecies(pokemonDetails.id);
 
             // Find an English Pokédex description
-            const englishDescription = species.flavor_text_entries.find(
+            const englishDescription = pokemonSpecies.flavor_text_entries.find(
                 entry => entry.language.name === "en"
             );
 
@@ -40,6 +41,12 @@ export default class PokemonDetails {
                     "No Pokédex description available.";
             }
 
+            const evolutionData = await getEvolutionChain(pokemonSpecies.evolution_chain.url);
+
+            const evolutionNames = this.getEvolutionNames(evolutionData.chain);
+
+            await this.renderEvolutions(evolutionNames, pokemonDetails.id);
+
             status.textContent = "";
 
         } catch (error) {
@@ -50,14 +57,22 @@ export default class PokemonDetails {
 
     renderBasicInfo(pokemon) {
         // 1. National Pokédex number
+        const pokemonNumber = String(pokemon.id).padStart(4, "0");
+
         document.querySelector("#pokemon-number").textContent =
-            `#${String(pokemon.id).padStart(4, "0")}`;
+            `#${pokemonNumber}`;
 
         // 2. Pokémon name
-        const name = pokemon.name
-            .split("-")
-            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-            .join(" ");
+        const nameParts = pokemon.name.split("-");
+
+        const capitalizedWords = nameParts.map(word => {
+            const firstLetter = word.charAt(0).toUpperCase();
+            const remainingLetters = word.slice(1);
+
+            return firstLetter + remainingLetters;
+        });
+
+        const name = capitalizedWords.join(" ");
 
         document.querySelector("#pokemon-name").textContent = name;
 
@@ -75,8 +90,8 @@ export default class PokemonDetails {
         }
 
         // 4. Pokémon types
-        const types = pokemon.types.map(item => {
-            const typeName = item.type.name;
+        const types = pokemon.types.map(type => {
+            const typeName = type.type.name;
 
             return `
                 <span class="pokemon-type pokemon-type--${typeName}">
@@ -96,38 +111,12 @@ export default class PokemonDetails {
             `${pokemon.weight / 10} kg`;
     }
 
-    setupTabs() {
-        const tabs = document.querySelectorAll(".info-tab");
-        const panels = document.querySelectorAll(".info-panel");
-
-        tabs.forEach((tab) => {
-            tab.addEventListener("click", () => {
-                tabs.forEach((button) => {
-                    button.classList.remove("active");
-                    button.setAttribute("aria-expanded", "false");
-                });
-
-                panels.forEach((panel) => {
-                    panel.hidden = true;
-                });
-
-                tab.classList.add("active");
-                tab.setAttribute("aria-expanded", "true");
-
-                const panelId = tab.getAttribute("aria-controls");
-                const selectedPanel = document.getElementById(panelId);
-
-                selectedPanel.hidden = false;
-            });
-        });
-    }
-
     renderStats(pokemon) {
         const statsContainer = document.querySelector("#pokemon-stats");
 
-        const statsHTML = pokemon.stats.map(item => {
-            const statName = item.stat.name;
-            const statValue = item.base_stat;
+        const statsHTML = pokemon.stats.map(pStat => {
+            const statName = pStat.stat.name;
+            const statValue = pStat.base_stat;
 
             // Format the stat names
             const statLabels = {
@@ -161,10 +150,151 @@ export default class PokemonDetails {
         statsContainer.innerHTML = statsHTML;
     }
 
-    renderAbilities(pokemon) {
+    async renderAbilities(pokemon) {
         const abilitiesContainer = document.querySelector("#pokemon-abilities");
+        
+        for (const pAbility of pokemon.abilities) {
+            const abilityName = pAbility.ability.name.split("-")
+                .map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
+            
+            let abilityType;
 
+            if (pAbility.is_hidden === true) {
+                abilityType = "Hidden Ability";
+            } else {
+                abilityType = "Normal Ability";
+            }
 
+            const card = document.createElement("div");
+            card.classList.add("ability-card");
+
+            const heading = document.createElement("h4");
+            heading.textContent = abilityName;
+
+            const type = document.createElement("p");
+            type.textContent = abilityType;
+
+            const description = document.createElement("p");
+            description.classList.add("ability-description");
+            description.textContent = "Loading description...";
+
+            card.append(heading, type, description);
+            abilitiesContainer.appendChild(card);
+
+            try {
+                const abilityDetails = await getAbilityDetails(pAbility.ability.name);
+
+                // Find an English description
+                const englishDescription = abilityDetails.flavor_text_entries.find(
+                    entry => entry.language.name === "en"
+                );
+
+                // Find a shorter effect description as a fallback
+                const englishEffect = abilityDetails.effect_entries.find(
+                    entry => entry.language.name === "en"
+                );
+
+                let abilityText;
+
+                if (englishDescription && englishDescription.flavor_text != null) {
+                    abilityText = englishDescription.flavor_text;
+                } else if (englishEffect && englishEffect.short_effect != null) {
+                    abilityText = englishEffect.short_effect;
+                } else {
+                    abilityText = "No description available.";
+                }
+
+                // Clean up special characters
+                description.textContent =
+                    abilityText.replace(/\s+/g, " ");
+
+            } catch (error) {
+                console.error("Error loading ability:", error);
+                description.textContent = "Description unavailable.";
+            }
+        }
     }
 
+    getEvolutionNames(chain) {
+        const names = [];
+        const stages = [chain];
+
+        while (stages.length > 0) {
+            const currentStage = stages.shift();
+
+            names.push(currentStage.species.name);
+
+            for (const nextStage of currentStage.evolves_to) {
+                stages.push(nextStage);
+            }
+        }
+        return names;
+    }
+
+    async renderEvolutions(evoNames, selectedPokemonId) {
+        const evoContainer = document.querySelector("#pokemon-evolutions");
+
+        evoContainer.innerHTML = "";
+
+        if (evoNames.length === 1) {
+            evoContainer.textContent = "This Pokémon has no other evolutions.";
+            return;
+        }
+
+        for (const name of evoNames) {
+            const pokemon = await getPokemonDetails(name);
+
+            const image = pokemon.sprites.other?.["official-artwork"]?.front_default
+                ?? pokemon.sprites.front_default;
+            
+            const isSelectedPokemon = pokemon.id === Number(selectedPokemonId);
+
+            let selectedPokemonClass;
+
+            if (isSelectedPokemon === true) {
+                selectedPokemonClass = "current-pokemon";
+            }
+            else {
+                selectedPokemonClass = "";
+            }
+
+            const pokemonURL = `${import.meta.env.BASE_URL}information-pages/index.html?pokemon=${pokemon.id}`;
+
+            const card = `
+            <a href="${pokemonURL}" class="evolution-card ${selectedPokemonClass}">
+                <img src="${image}" alt="${pokemon.name}">
+                <h4>${pokemon.name}</h4>
+                <p>#${String(pokemon.id).padStart(4, "0")}</p>
+            </a>
+        `;
+            
+            evoContainer.innerHTML += card;
+        }
+    }
+
+    setupTabs() {
+        const tabs = document.querySelectorAll(".info-tab");
+        const infoPanels = document.querySelectorAll(".info-panel");
+
+        tabs.forEach((tab) => {
+            tab.addEventListener("click", () => {
+                tabs.forEach((button) => {
+                    button.classList.remove("active");
+                    button.setAttribute("aria-expanded", "false");
+                });
+
+                infoPanels.forEach((infoPanel) => {
+                    infoPanel.hidden = true;
+                });
+
+                tab.classList.add("active");
+                tab.setAttribute("aria-expanded", "true");
+
+                const selectedPanelId = tab.getAttribute("aria-controls");
+                const selectedPanel = document.getElementById(selectedPanelId);
+
+                selectedPanel.hidden = false;
+            });
+        });
+    }
 }

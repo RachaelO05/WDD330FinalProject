@@ -28,7 +28,7 @@ body {
     color: var(--text);
 }
 
-span, h1, h2, h3, h4, h5 {
+header span, h1, h2, h3, h4, h5 {
     font-family: var(--font-headings);
     font-size: var(--large-font);
     color: var(--headings);
@@ -449,6 +449,137 @@ nav a {
     background-color: #F28CAB;
 }
 
+#pokemon-abilities {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding: 1.5rem;
+}
+
+.ability-card {
+    background-color: var(--background);
+    border: 2px solid var(--accents);
+    border-radius: 20px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.ability-card h4 {
+    font-size: 1.5rem;
+    color: var(--headings);
+    margin-bottom: 0.8rem;
+}
+
+.ability-card p {
+    font-size: 0.9rem;
+    color: var(--text);
+    font-weight: bold;
+}
+
+.ability-description {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #ddd;
+
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text);
+}
+
+#pokemon-evolutions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 2rem;
+}
+
+.evolution-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+
+    padding: 1rem;
+    min-width: 150px;
+
+    background-color: var(--background);
+    border: 2px solid transparent;
+    border-radius: 15px;
+
+    text-align: center;
+    text-decoration: none;
+    color: var(--text);
+}
+
+.evolution-card img {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+}
+
+.evolution-card h4 {
+    text-transform: capitalize;
+    color: var(--headings);
+}
+
+.evolution-card.current-pokemon {
+    border-color: var(--accents);
+    background-color: #fff8df;
+}
+
+.evolution-card:hover {
+    border-color: var(--headings);
+    transform: translateY(-3px);
+}
+
+.wishlist-heart-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0.5rem;
+}
+
+.wishlist-button {
+    background: none;
+    border: none;
+    color: #777;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.25rem;
+}
+
+.wishlist-button:hover {
+    color: #e63946;
+}
+
+.wishlist-button.saved {
+    color: #e63946;
+}
+
+.wishlist-button:focus-visible {
+    outline: 2px solid var(--headings);
+    outline-offset: 3px;
+    border-radius: 5px;
+}
+
+.wishlist-page {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.wishlist-page h1 {
+    color: var(--headings);
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.wishlist-page>p {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
 
 .footer {
     background-color: var(--headings);
