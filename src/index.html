@@ -45,14 +45,39 @@
         <section class="pokedex">
             <h2 id="pokedex-heading">Explore the Pokédex</h2>
 
-            <label for="sort-options">Sort:</label>
-            <select name="sort-options" id="sort-options">
-                <option value="pokedex">Pokedex order</option>
-                <option value="A-Z" selected>A-Z</option>
-                <option value="Z-A">Z-A</option>
+            <label for="sort-options">Sort Pokémon:</label>
+            
+            <select name="sort-options" id="sort-options" class="sort-options">
+                <option value="number-asc">Pokédex Number (Ascending)</option>
+                <option value="number-desc">Pokédex Number (Descending)</option>
+                <option value="name-asc">Name (A-Z)</option>
+                <option value="name-desc">Name (Z-A)</option>
             </select>
 
-            <label for="filter">Filter:</label>
+            <label for="type-filter">Filter by Type:</label>
+            
+            <select id="type-filter" class="filter-options">
+                <option value="all">All Types</option>
+                <option value="normal">Normal</option>
+                <option value="fire">Fire</option>
+                <option value="water">Water</option>
+                <option value="electric">Electric</option>
+                <option value="grass">Grass</option>
+                <option value="ice">Ice</option>
+                <option value="fighting">Fighting</option>
+                <option value="poison">Poison</option>
+                <option value="ground">Ground</option>
+                <option value="flying">Flying</option>
+                <option value="psychic">Psychic</option>
+                <option value="bug">Bug</option>
+                <option value="rock">Rock</option>
+                <option value="ghost">Ghost</option>
+                <option value="dragon">Dragon</option>
+                <option value="dark">Dark</option>
+                <option value="steel">Steel</option>
+                <option value="fairy">Fairy</option>
+            </select>
+
 
             <p>Discover and collect your favourite Pokémon!</p>
             
@@ -60,7 +85,7 @@
             
             <p id="pokemon-status" role="status"></p>
             
-            <button id="load-more" type="button">Load More Pokémon</button>
+            <button id="load-more" type="button" class="load-more-button">Load More Pokémon</button>
         </section>
     </main>
     <footer class="footer" id="main-footer"></footer>

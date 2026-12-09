@@ -11,7 +11,7 @@
             <p>Have questions or feedback?</p>
             <p>I'd love to hear from you!</p>
     
-            <a href="mailto:your-email@example.com">
+            <a id="email-button" href="mailto:your-email@example.com">
                 Email Me
             </a>
         </div>
@@ -34,3 +34,30 @@
         <p>© 2026 PokeBinder | WDD330 Final Project</p>
         <p>Unofficial educational project. Not affiliated with Nintendo or The Pokémon Company.</p>
     </div>
+
+<dialog id="contact-dialog" class="contact-dialog">
+
+    <button type="button" id="close-contact-dialog" class="close-contact-dialog" aria-label="Close contact form">
+        &times;
+    </button>
+
+    <h2>Contact Me</h2>
+
+    <p>Have a question? Send me a message!</p>
+
+    <form id="contact-form">
+
+        <label for="contact-name">Name:</label>
+        <input type="text" id="contact-name" required>
+
+        <label for="contact-email">Email:</label>
+        <input type="email" id="contact-email" required>
+
+        <label for="contact-message">Message:</label>
+        <textarea id="contact-message" rows="5" required></textarea>
+
+        <button type="submit">Compose Email</button>
+
+    </form>
+
+</dialog>

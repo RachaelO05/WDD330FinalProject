@@ -23,6 +23,22 @@ export async function getPokemonDetails(pokemonNameOrId) {
     );
 }
 
+
+// Get the names of Pokémon belonging to a selected type
+export async function getPokemonNamesByType(typeName) {
+
+    const typeData = await fetchPokemonData(
+        `type/${encodeURIComponent(typeName)}`
+    );
+
+    const pokemonNames = typeData.pokemon.map(item => {
+        return item.pokemon.name;
+    });
+
+    return pokemonNames;
+}
+
+
 export async function getPokemonSpecies(id) {
     return await fetchPokemonData(`pokemon-species/${id}`);
 }
@@ -164,4 +180,144 @@ export async function getTradingCards() {
 
     return tradingCards;
 }
+
+export async function getTradingCardDetails(cardId) {
+    const response = await fetch(
+        `${TCGDEX_URL}/cards/${encodeURIComponent(cardId)}`
+    );
+
+    if (!response.ok) {
+        throw new Error("Could not load trading card details.");
+    }
+
+    return await response.json();
+}
+
+export async function getTradingCardRarityRanks() {
+
+    // Approximate rarity groups for PokeBinder
+    const rarityGroups = [
+        {
+            rank: 1,
+            rarities: [
+                "Rare",
+                "Rare Holo",
+                "Holo Rare",
+                "Holo Rare V",
+                "Holo Rare VMAX",
+                "Holo Rare VSTAR",
+                "Double rare",
+                "Triple Rare",
+                "Promo",
+                "None"
+            ]
+        },
+        {
+            rank: 2,
+            rarities: [
+                "ACE SPEC Rare",
+                "Amazing Rare",
+                "Radiant Rare",
+                "Rare Holo LV.X",
+                "Rare PRIME",
+                "Rare Shining",
+                "LEGEND",
+                "Prism Star",
+                "Shiny rare",
+                "Shiny rare V",
+                "Shiny rare VMAX"
+            ]
+        },
+        {
+            rank: 3,
+            rarities: [
+                "Illustration rare",
+                "Character Rare",
+                "Full Art Trainer",
+                "Classic Collection",
+                "Ultra Rare",
+                "Shiny Ultra Rare"
+            ]
+        },
+        {
+            rank: 4,
+            rarities: [
+                "Special illustration rare",
+                "Secret Rare",
+                "Hyper rare",
+                "Mega Hyper Rare",
+                "Mega Attack Rare",
+                "Character Super Rare",
+                "Black White Rare",
+                "Futuristic Rare",
+                "Pikachu Rare",
+                "RGB Rare"
+            ]
+        }
+    ];
+
+    const cardRanks = {};
+
+    // Retrieve cards belonging to each rarity group
+    for (const group of rarityGroups) {
+
+        const rarityFilter = encodeURIComponent(
+            `eq:${group.rarities.join("|")}`
+        );
+
+        const response = await fetch(
+            `${TCGDEX_URL}/cards?rarity=${rarityFilter}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Could not load card rarity rankings.");
+        }
+
+        const cards = await response.json();
+
+        // Associate each card ID with its rarity ranking
+        for (const card of cards) {
+            cardRanks[card.id] = group.rank;
+        }
+    }
+
+    return cardRanks;
+}
+
+
+export async function getTradingCardRarities() {
+    const response = await fetch(`${TCGDEX_URL}/rarities`);
+
+    if (!response.ok) {
+        throw new Error("Could not load trading card rarities.");
+    }
+
+    const rarities = await response.json();
+
+    return rarities;
+}
+
+// Find all card IDs belonging to one rarity
+export async function getTradingCardIdsByRarity(rarity) {
+
+    const rarityFilter = encodeURIComponent(`eq:${rarity}`);
+
+    const response = await fetch(
+        `${TCGDEX_URL}/cards?rarity=${rarityFilter}`
+    );
+
+    if (!response.ok) {
+        throw new Error("Could not filter trading cards by rarity.");
+    }
+
+    const cards = await response.json();
+
+    const cardIds = cards.map(card => {
+        return card.id;
+    });
+
+    return cardIds;
+}
+
+
 

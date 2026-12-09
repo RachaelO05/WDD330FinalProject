@@ -31,24 +31,74 @@
     <header class="header" id="main-header"></header>
     <main>
         <section class="trading-cards-page" id="trading-cards-page">
-        
-            <h1>Explore Pokémon Trading Cards</h1>
-        
-            <p>Browse and discover your favourite Pokémon trading cards!</p>
-        
-            <form id="search-form" class="search-form">
-                <input type="search" id="search-input" name="search" placeholder="Search trading cards..."
-                    aria-label="Search trading cards">
-                <button type="submit">Search</button>
-            </form>
+            <div class="banner">
+                <picture class="hero-image">
+                    <source srcset="/images/hero-img-large.webp" media="(min-width: 900px)" loading="lazy">
+                    <img src="/images/hero-img-small.webp" alt="hero-img" loading="lazy">
+                </picture>
+                <div class="banner-text">
+                    <h1>Explore Pokémon Trading Cards</h1>
+                    
+                    <p>Browse and discover your favourite Pokémon trading cards!</p>
+                    
+                    <form id="search-form" class="search-form">
+                        <input type="search" id="search-input" name="search" placeholder="Search trading cards..."
+                            aria-label="Search trading cards">
+                        <button type="submit">Search</button>
+                    </form>
+                </div>
+            </div>
+
+            <label for="card-sort">Sort Trading Cards:</label>
+
+            <select name="card-sort" id="card-sort" class="card-sort">
+                <option value="name-asc">Name (A-Z)</option>
+                <option value="name-desc">Name (Z-A)</option>
+                <option value="rarity-asc">Least Rare-Rare</option>
+                <option value="rarity-desc">Rare-Least Rare</option>
+            </select>
+
+            <label for="card-filter">Filter by Rarity:</label>
+            
+            <select name="card-filter" id="card-filter" class="card-filter" disabled>
+                <option value="all">All Rarities</option>
+            </select>
         
             <div id="trading-card-grid" class="trading-card-grid"></div>
         
             <p id="trading-card-status" role="status"></p>
         
-            <button id="load-more-cards" type="button" hidden>
+            <button id="load-more-cards" type="button" class="load-more-button" hidden>
                 Load More Cards
             </button>
+
+            <dialog id="card-details-dialog" class="card-details-dialog">
+            
+                <button type="button" id="close-card-details" class="close-card-details" aria-label="Close card details">
+                    &times;
+                </button>
+            
+                <div class="card-details-content">
+            
+                    <img id="card-details-image" alt="">
+            
+                    <div class="card-details-info">
+                        <h2 id="card-details-title"></h2>
+            
+                        <p>Set: <span id="card-details-set"></span></p>
+            
+                        <p>Card Number: <span id="card-details-number"></span></p>
+            
+                        <p>Rarity: <span id="card-details-rarity"></span></p>
+            
+                        <p>Market Price:</p>
+                        <h3 id="card-details-price"></h3>
+                        <p id="card-details-price-source"></p>
+                    </div>
+            
+                </div>
+            
+            </dialog>
         
         </section>
     </main>

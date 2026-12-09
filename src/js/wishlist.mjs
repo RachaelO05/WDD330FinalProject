@@ -7,15 +7,18 @@ export default class Wishlist {
 
         this.displayWishList();
 
-        this.wishlistContainer.addEventListener("click", event => {
-            const clickedButton = event.target;
 
-            if (clickedButton.classList.contains("wishlist-button")) {
+        this.wishlistContainer.addEventListener("click", event => {
+
+            const clickedButton = event.target.closest(".wishlist-button");
+
+            if (clickedButton) {
                 const cardId = clickedButton.dataset.cardId;
 
                 this.removeFromWishList(cardId);
             }
         });
+
     }
 
     displayWishList() {
@@ -81,7 +84,7 @@ export default class Wishlist {
         const savedCards = getWishlist();
 
         const updatedWishList = savedCards.filter(card => {
-            return cardId.id !== cardId;
+            return card.id !== cardId;
         });
 
         saveWishlist(updatedWishList);

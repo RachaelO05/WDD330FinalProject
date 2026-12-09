@@ -1,4 +1,5 @@
-import { getPokemonDetails, getPokemonSpecies, getAbilityDetails, getEvolutionChain } from "./api.mjs";
+import { getPokemonDetails, getPokemonSpecies, getAbilityDetails, getEvolutionChain, getTradingCards } from "./api.mjs";
+import { setupCardDetails } from "./card-details.mjs";
 
 export default class PokemonDetails {
 
@@ -46,6 +47,11 @@ export default class PokemonDetails {
             const evolutionNames = this.getEvolutionNames(evolutionData.chain);
 
             await this.renderEvolutions(evolutionNames, pokemonDetails.id);
+            
+            await this.renderTradingCards(pokemonDetails);
+            const cardContainer = document.querySelector("#trading-card-list");
+
+            setupCardDetails(cardContainer);
 
             status.textContent = "";
 
@@ -269,6 +275,75 @@ export default class PokemonDetails {
         `;
             
             evoContainer.innerHTML += card;
+        }
+    }
+
+    async renderTradingCards(pokemon) {
+        const cardContainer = document.querySelector("#trading-card-list");
+
+        cardContainer.textContent = "Loading trading cards...";
+
+        try {
+            const tradingCards = await getTradingCards();
+
+            const pokemonName = pokemon.name.toLowerCase().replaceAll("-", " ").replaceAll(".", "");
+
+            const matchingCards = tradingCards.filter(card => {
+                const cardName = card.name.toLowerCase()
+                    .replaceAll("-", " ")
+                    .replaceAll(".", "");
+
+                return cardName === pokemonName ||
+                    cardName.startsWith(pokemonName + " ");
+            });
+
+            if (matchingCards.length === 0) {
+                cardContainer.textContent =
+                    "No trading cards found for this Pokémon.";
+                return;
+            }
+
+            const cardsHTML = matchingCards.map(card => {
+                let imageHTML;
+
+                if (card.image) {
+                    const imageURL = `${card.image}/low.webp`;
+
+                    imageHTML = `
+                    <img src="${imageURL}"
+                         alt="${card.name} trading card"
+                         loading="lazy">
+                `;
+                }
+                else {
+                    imageHTML = "<p>No card image available</p>";
+                }
+
+                return `
+                <article class="trading-card-item">
+                    <div class="trading-card-image">
+                        <button
+                            type="button"
+                            class="card-details-button"
+                            data-card-id="${card.id}"
+                            aria-label="View details for ${card.name}">
+
+                            ${imageHTML}
+                        </button>
+                    </div>
+
+                    <h2>${card.name}</h2>
+                    <p>Card #${card.localId}</p>
+                </article>
+            `;
+            }).join("");
+            cardContainer.innerHTML = cardsHTML;
+        }
+        catch (error) {
+            console.error("Error loading trading cards:", error);
+
+            cardContainer.textContent =
+                "Unable to load trading cards.";
         }
     }
 

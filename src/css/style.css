@@ -5,14 +5,14 @@
 
     /*Color Theme*/
     --background: rgb(248, 245, 238);
-    --accents: rgb(255, 209, 102);
-    --headings: #1D3557;
+    --secondary: rgb(255, 209, 102);
+    --primary: #1D3557;
     --cards: #FFFFFF;
-    --text: #252525;
+    --accents: #252525;
 
     /* sizes */
     --font-base: 18px;
-    --small-font: 0.8em;
+    --small-font: 0.9em;
     --large-font: 1.2em;
 }
 
@@ -25,13 +25,13 @@
 body {
     font-family: var(--font-main);
     font-size: var(--font-base);
-    color: var(--text);
+    color: var(--accents);
 }
 
 header span, h1, h2, h3, h4, h5 {
     font-family: var(--font-headings);
     font-size: var(--large-font);
-    color: var(--headings);
+    color: var(--primary);
 }
 
 header {
@@ -40,7 +40,11 @@ header {
     justify-content: space-between;
     width: 100%;
     background-color: var(--background);
-    color: var(--text);
+    color: var(--accents);
+}
+
+main {
+    background-color: var(--background);
 }
 
 .logo, .search-form, nav {
@@ -77,8 +81,8 @@ nav li {
     padding: .8rem;
     margin: .2rem;
     list-style-type: none;
-    background-color: var(--headings);
-    border: 1px solid var(--headings);
+    background-color: var(--primary);
+    border: 1px solid var(--primary);
     border-radius: 10px;
     color: white;
 }
@@ -88,15 +92,23 @@ nav a {
     color: white;
 }
 
-.hero {
+.hero, .basic-info-section, .banner {
     position: relative;
     display: grid;
     place-items: center;
-    height: 550px;
     overflow: hidden;
 }
 
-.hero::before {
+.hero {
+    height: 550px;
+}
+
+.banner {
+    height: 300px;
+    margin-bottom: 2rem;
+}
+
+.hero::before, .basic-info-section::before, .banner::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -119,17 +131,16 @@ nav a {
     display: block;
 }
 
-.introduction-text {
+.introduction-text, .basic-info, .banner-text {
     position: relative;
     z-index: 3;
     text-align: center;
-    color: var(--headings);
+    color: var(--primary);
     padding: 2rem;
-    
 }
 
-.introduction-text h1 {
-    color: var(--headings);
+.introduction-text h1, .basic-info h1, .banner-text h1 {
+    color: var(--primary);
     font-size: 5rem;
     margin-bottom: 1rem;
     font-weight: bold;
@@ -137,16 +148,29 @@ nav a {
 
 .introduction-text span {
     display: block;
-    color: var(--headings);
     font-size: 2rem;
     margin-bottom: 2rem;
     font-weight: bold;
 }
 
+.basic-info span, .banner-text p {
+    display: block;
+    font-size: var(--large-font);
+    margin-bottom: .5rem;
+}
+
+.banner-text form {
+    margin: 1rem;
+}
+
+.introduction-text span {
+    color: var(--primary);
+}
+
 .search-form input,
 .search-form button {
-    padding: 1rem;
-    border: 1px solid var(--text);
+    padding: .8rem;
+    border: 1px solid var(--accents);
     border-radius: 20px;
     font-size: 1.5rem;
 }
@@ -157,7 +181,7 @@ nav a {
 
 .search-form button {
     padding: .7rem;
-    background-color: var(--accents);
+    background-color: var(--secondary);
 }
 
 .pokedex {
@@ -170,6 +194,28 @@ nav a {
     font-size: 2.5rem;
     margin-bottom: 2rem;
     text-align: center;
+}
+
+.pokedex label, .trading-cards-page label {
+    font-size: var(--large-font);
+    font-weight: 900;
+    color: var(--primary);
+}
+
+.sort-options, .filter-options, .card-sort, .card-filter {
+    padding: .2rem 1rem;
+    margin: 0 1rem 2rem 0;
+    border: 3.5px solid var(--primary);
+    border-radius: 10px;
+    font-size: var(--small-font);
+}
+
+.trading-cards-page label {
+    margin-left: 1rem;
+}
+
+.pokedex p {
+    margin-bottom: 2rem;
 }
 
 .pokemon-grid {
@@ -317,12 +363,12 @@ nav a {
     background-color: #D685AD;
 }
 
-#load-more {
+.load-more-button {
     display: block;
     margin: 2rem auto;
     padding: 1rem 2.5rem;
 
-    background-color: var(--headings);
+    background-color: var(--primary);
     color: white;
 
     font-family: var(--font-main);
@@ -337,22 +383,21 @@ nav a {
         transform 0.2s ease;
 }
 
-#load-more:hover {
-    background-color: var(--accents);
-    color: var(--headings);
+.load-more-button:hover {
+    background-color: var(--secondary);
+    color: var(--primary);
     transform: translateY(-3px);
 }
 
 .basic-info {
     display: flex;
     padding: 5rem;
-    background-color: var(--headings);
 }
 
 .pokemon-img, .pokemon-description {
-    background-color: var(--background);
+    background-color: var(--cards);
     margin: 2rem;
-    border: 15px double var(--accents);
+    border: 15px double var(--secondary);
     border-radius: 50px;
 }
 
@@ -376,17 +421,29 @@ nav a {
 }
 
 .info-tab {
-    margin: 1rem 0 1rem 1rem;
+    margin: 1rem 0 1rem -.1rem;
     padding: 0.5rem 1rem;
     font-size: var(--large-font);
-    background-color: var(--headings);
+    background-color: var(--primary);
     color: var(--cards);
-    border: 1px solid var(--headings);
-    border-radius: 10px;
+}
+
+.info-tab.active {
+    background-color: var(--secondary);
+    color: var(--accents);
 }
 
 .info-tab:hover {
-    color: var(--accents);
+    color: var(--secondary);
+}
+
+.info-panel h3, .trading-cards h2, .trading-cards p{ 
+    margin-left: 1.5rem;
+    margin-bottom: .5rem;
+}
+
+.info-panel h3, .trading-cards h2 {
+    text-decoration: overline;
 }
 
 .stats-grid {
@@ -404,10 +461,9 @@ nav a {
 
 .stat-name,
 .stat-value {
-    font-family: var(--font-main);
-    font-size: 1rem;
-    color: var(--text);
+    font-size: var(--small-font);
     font-weight: bold;
+    color: var(--primary);
 }
 
 .stat-bar {
@@ -418,13 +474,14 @@ nav a {
     overflow: hidden;
 }
 
+/* Check */
 .stat-fill {
     height: 100%;
     border-radius: 10px;
     transition: width 0.4s ease;
 }
 
-/* INDIVIDUAL STAT COLOURS */
+/* INDIVIDUAL STAT COLORS */
 .stat-fill--hp {
     background-color: #78C991;
 }
@@ -458,7 +515,7 @@ nav a {
 
 .ability-card {
     background-color: var(--background);
-    border: 2px solid var(--accents);
+    border: 2px solid var(--secondary);
     border-radius: 20px;
     padding: 1.5rem;
     text-align: center;
@@ -467,13 +524,13 @@ nav a {
 
 .ability-card h4 {
     font-size: 1.5rem;
-    color: var(--headings);
+    color: var(--primary);
     margin-bottom: 0.8rem;
 }
 
 .ability-card p {
     font-size: 0.9rem;
-    color: var(--text);
+    color: var(--accents);
     font-weight: bold;
 }
 
@@ -484,14 +541,14 @@ nav a {
 
     font-size: 1rem;
     line-height: 1.6;
-    color: var(--text);
+    color: var(--accents);
 }
 
 #pokemon-evolutions {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 1.5rem;
+    gap: 3rem;
     padding: 2rem;
 }
 
@@ -499,7 +556,7 @@ nav a {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.5rem;
+    gap: 1rem;
 
     padding: 1rem;
     min-width: 150px;
@@ -510,47 +567,115 @@ nav a {
 
     text-align: center;
     text-decoration: none;
-    color: var(--text);
+    color: var(--accents);
 }
 
 .evolution-card img {
-    width: 130px;
-    height: 130px;
+    width: 250px;
+    height: 250px;
     object-fit: contain;
 }
 
 .evolution-card h4 {
     text-transform: capitalize;
-    color: var(--headings);
+    color: var(--primary);
 }
 
 .evolution-card.current-pokemon {
-    border-color: var(--accents);
+    border-color: var(--secondary);
     background-color: #fff8df;
 }
 
 .evolution-card:hover {
-    border-color: var(--headings);
+    border-color: var(--primary);
     transform: translateY(-3px);
 }
 
 .trading-card-grid {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 1fr;
+    margin: 1rem;
+}
+
+.trading-card-item {
+    position: relative;
+}
+
+.card-details-button {
+    background: none;
+    border: none;
+    padding: 0;
+    width: 100%;
+    cursor: pointer;
+}
+
+.card-details-button img {
+    width: 100%;
+    display: block;
+    padding: 1rem;
+}
+
+.card-details-button img:hover {
+    border: 10px solid var(--background);
+}
+
+.card-details-button:focus-visible {
+    outline: 3px solid #e63946;
+    outline-offset: 3px;
+}
+
+.card-details-dialog {
+    width: min(90%, 750px);
+    max-height: 85vh;
+    border: none;
+    border-radius: 15px;
+    padding: 2rem;
+    background-color: var(--background);
+    justify-self: center;
+    align-self: center;
+}
+
+.card-details-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.close-card-details {
+    display: block;
+    margin-left: auto;
+    margin-bottom: 1rem;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.card-details-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.card-details-content img {
+    width: 100%;
+}
+
+.card-details-info p {
+    margin-bottom: 1rem;
 }
 
 .wishlist-heart-row {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 0.5rem;
+    position: absolute;
+    top: .5rem;
+    right: 2.5rem;
+    z-index: 2;
 }
 
 .wishlist-button {
     background: none;
     border: none;
-    color: #777;
+    color: var(--accents);
     font-size: 2rem;
-    line-height: 1;
     cursor: pointer;
     padding: 0.25rem;
 }
@@ -564,7 +689,7 @@ nav a {
 }
 
 .wishlist-button:focus-visible {
-    outline: 2px solid var(--headings);
+    outline: 2px solid var(--primary);
     outline-offset: 3px;
     border-radius: 5px;
 }
@@ -572,11 +697,10 @@ nav a {
 .wishlist-page {
     max-width: 1400px;
     margin: 0 auto;
-    padding: 2rem;
 }
 
 .wishlist-page h1 {
-    color: var(--headings);
+    color: var(--primary);
     text-align: center;
     margin-bottom: 1rem;
 }
@@ -587,7 +711,7 @@ nav a {
 }
 
 .footer {
-    background-color: var(--headings);
+    background-color: var(--primary);
     color: white;
     padding: 3rem 2rem 1.5rem;
     width: 100%;
@@ -604,7 +728,7 @@ nav a {
 
 .footer h2,
 .footer h3 {
-    color: var(--accents);
+    color: var(--secondary);
     margin-bottom: 1rem;
 }
 
@@ -624,8 +748,8 @@ nav a {
     width: 100%;
     text-align: center;
 
-    background-color: var(--accents);
-    color: var(--headings);
+    background-color: var(--secondary);
+    color: var(--primary);
 
     border-radius: 10px;
     font-weight: bold;
@@ -636,7 +760,7 @@ nav a {
 
 .footer-contact a:hover {
     background-color: white;
-    color: var(--headings);
+    color: var(--primary);
     text-decoration: none;
 }
 
@@ -655,7 +779,7 @@ nav a {
 }
 
 .footer a:hover {
-    color: var(--accents);
+    color: var(--secondary);
     text-decoration: underline;
 }
 
@@ -669,5 +793,68 @@ nav a {
     font-size: 0.8rem;
     margin-bottom: 0.5rem;
     color: #D6DFE9;
+}
+
+.contact-dialog {
+    width: min(90%, 500px);
+    max-height: 85vh;
+    overflow-y: auto;
+    margin: auto;
+    padding: 2rem;
+    border: none;
+    border-radius: 15px;
+    background-color: var(--background);
+    color: var(--accents);
+}
+
+.contact-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.contact-dialog h2 {
+    color: var(--primary);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.close-contact-dialog {
+    display: block;
+    margin-left: auto;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+#contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+#contact-form input,
+#contact-form textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    font-family: var(--font-main);
+    font-size: 1rem;
+}
+
+#contact-form button {
+    padding: 0.8rem;
+    margin-top: 1rem;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#contact-form button:hover {
+    background-color: var(--secondary);
+    color: var(--primary);
 }
 

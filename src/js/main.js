@@ -3,9 +3,11 @@ import Pokedex from "./pokedex.mjs";
 import PokemonDetails from "./pokemon-details.mjs";
 import TradingCards from "./trading-cards.mjs";
 import Wishlist from "./wishlist.mjs";
+import { setupContactPopup } from "./contact.mjs";
 
 async function init() {
     await loadHeaderFooter();
+    setupContactPopup();
 
     const pokedexList = document.querySelector("#pokemon-list");
 

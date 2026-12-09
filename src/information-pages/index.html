@@ -31,30 +31,36 @@
     <header class="header" id="main-header"></header>
     <main>
         <p id="pokemon-status" role="status" aria-live="polite"></p>
-        <section class="basic-info">
-            <div class="pokemon-img">
-                <img id="pokemon-image" alt="" hidden>
+        <div class="basic-info-section">
+            <picture class="hero-image">
+                <source srcset="/images/hero-img-large.webp" media="(min-width: 900px)" loading="lazy">
+                <img src="/images/hero-img-small.webp" alt="hero-img" loading="lazy">
+            </picture>
+            <div class="basic-info">
+                <div class="pokemon-img">
+                    <img id="pokemon-image" alt="" hidden>
+                </div>
+                <div class="pokemon-description">
+                    <p id="pokemon-number"></p>
+                
+                    <h1 id="pokemon-name">Loading Pokémon...</h1>
+                
+                    <div id="pokemon-types" class="pokemon-types"></div>
+                
+                    <p>
+                        <strong>Height:</strong>
+                        <span id="pokemon-height"></span>
+                    </p>
+                
+                    <p>
+                        <strong>Weight:</strong>
+                        <span id="pokemon-weight"></span>
+                    </p>
+                
+                    <p id="pokemon-description"></p>
+                </div>
             </div>
-            <div class="pokemon-description">
-                <p id="pokemon-number"></p>
-                
-                <h1 id="pokemon-name">Loading Pokémon...</h1>
-                
-                <div id="pokemon-types" class="pokemon-types"></div>
-                
-                <p>
-                    <strong>Height:</strong>
-                    <span id="pokemon-height"></span>
-                </p>
-                
-                <p>
-                    <strong>Weight:</strong>
-                    <span id="pokemon-weight"></span>
-                </p>
-                
-                <p id="pokemon-description"></p>
-            </div>
-        </section>
+        </div>
 
         <section class="information" id="pokemon-information">
             <div class="information-tabs">
@@ -96,10 +102,38 @@
             
             <h2>Pokémon Trading Cards</h2>
             
-            <div id="trading-card-list"></div>
+            <div id="trading-card-list" class="trading-card-grid"></div>
             
         </section>
-        
+        <dialog id="card-details-dialog" class="card-details-dialog">
+
+            <button type="button" id="close-card-details" class="close-card-details" aria-label="Close card details">
+                &times;
+            </button>
+
+            <div class="card-details-content">
+
+                <img id="card-details-image" alt="">
+
+                <div class="card-details-info">
+
+                    <h2 id="card-details-title"></h2>
+
+                    <p>Set: <span id="card-details-set"></span></p>
+
+                    <p>Card Number: <span id="card-details-number"></span></p>
+
+                    <p>Rarity: <span id="card-details-rarity"></span></p>
+
+                    <p>Market Price:</p>
+                    <h3 id="card-details-price"></h3>
+
+                    <p id="card-details-price-source"></p>
+
+                </div>
+            </div>
+
+        </dialog>
     </main>
     <footer class="footer" id="main-footer"></footer>
 </body>

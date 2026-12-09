@@ -1,4 +1,4 @@
-import { getPokemonDetails, getPokemonCatalog } from "./api.mjs";
+import { getPokemonDetails, getPokemonCatalog, getPokemonNamesByType } from "./api.mjs";
 import { pokemonCardTemplate } from "./pokemon-card.mjs";
 import { setupSearch, filterStartsWith } from "./search.mjs";
 
@@ -15,6 +15,11 @@ export default class Pokedex {
 
         this.loadMoreButton = document.querySelector("#load-more");
         this.statusElement = document.querySelector("#pokemon-status");
+        this.sortSelect = document.querySelector("#sort-options");
+
+        this.typeSelect = document.querySelector("#type-filter");
+        this.typePokemonNames = [];
+        this.typeCache = {};
     }
 
     async init() {
@@ -26,9 +31,63 @@ export default class Pokedex {
             });
         }
 
-        // Allow the user to load more Pokémon
         this.loadMoreButton.addEventListener("click", () => {
             this.loadNextPage();
+        });
+
+        this.sortSelect.addEventListener("change", () => {
+            const searchInput = document.querySelector("#search-input");
+
+            this.applySearch(searchInput.value);
+        });
+
+        // Filter Pokémon by type
+        this.typeSelect.addEventListener("change", async () => {
+
+            const selectedType = this.typeSelect.value;
+
+            this.typeSelect.disabled = true;
+            this.statusElement.textContent = "Filtering Pokémon...";
+
+            try {
+
+                if (selectedType === "all") {
+                    this.typePokemonNames = [];
+                }
+
+                else if (this.typeCache[selectedType]) {
+                    this.typePokemonNames = this.typeCache[selectedType];
+                }
+
+                // Get the selected type from PokéAPI
+                else {
+                    this.typePokemonNames =
+                        await getPokemonNamesByType(selectedType);
+
+                    this.typeCache[selectedType] = this.typePokemonNames;
+                }
+
+                this.typeSelect.disabled = false;
+
+                const searchInput = document.querySelector("#search-input");
+
+                this.applySearch(searchInput.value);
+
+            } catch (error) {
+
+                console.error("Error filtering Pokémon:", error);
+
+                this.typeSelect.value = "all";
+                this.typePokemonNames = [];
+                this.typeSelect.disabled = false;
+
+                const searchInput = document.querySelector("#search-input");
+
+                this.applySearch(searchInput.value);
+
+                this.statusElement.textContent =
+                    "Could not load the selected type. Showing all Pokémon.";
+            }
         });
 
         this.statusElement.textContent = "Loading Pokédex...";
@@ -78,7 +137,55 @@ export default class Pokedex {
             this.catalog,
             searchTerm,
             getSearchValues
-        );
+        ).slice();
+
+
+        // Apply the selected Pokémon type filter
+        const selectedType = this.typeSelect.value;
+
+        if (selectedType !== "all") {
+
+            this.searchResults = this.searchResults.filter(pokemon => {
+                return this.typePokemonNames.includes(pokemon.name);
+            });
+
+        }
+
+        const selectedSort = this.sortSelect.value;
+
+        // Sort by Pokédex number ascending
+        if (selectedSort === "number-asc") {
+
+            this.searchResults.sort((firstPokemon, secondPokemon) => {
+                return firstPokemon.id - secondPokemon.id;
+            });
+
+        }
+        // Sort by Pokédex number descending
+        else if (selectedSort === "number-desc") {
+
+            this.searchResults.sort((firstPokemon, secondPokemon) => {
+                return secondPokemon.id - firstPokemon.id;
+            });
+
+        }
+        // Sort alphabetically A-Z
+        else if (selectedSort === "name-asc") {
+
+            this.searchResults.sort((firstPokemon, secondPokemon) => {
+                return firstPokemon.name.localeCompare(secondPokemon.name);
+            });
+
+        }
+        // Sort alphabetically Z-A
+        else if (selectedSort === "name-desc") {
+
+            this.searchResults.sort((firstPokemon, secondPokemon) => {
+                return secondPokemon.name.localeCompare(firstPokemon.name);
+            });
+
+        }
+
 
         if (this.searchResults.length === 0) {
             this.statusElement.textContent = "No Pokémon found.";
@@ -87,21 +194,6 @@ export default class Pokedex {
 
         // Display the first 20 matching Pokémon
         this.loadNextPage();
-
-        // Apply the selected sorting option
-        // const sortValue = this.sortOptions?.value;
-
-        // if (sortValue === "A-Z") {
-        //     this.searchResults.sort((a, b) =>
-        //         a.name.localeCompare(b.name)
-        //     );
-        // } else if (sortValue === "Z-A") {
-        //     this.searchResults.sort((a, b) =>
-        //         b.name.localeCompare(a.name)
-        //     );
-        // }
-
-        // Check whether anything matched
     }
 
     async loadNextPage() {
