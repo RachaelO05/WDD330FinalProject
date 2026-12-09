@@ -1,0 +1,294 @@
+@media (min-width: 48rem) {
+    :root {
+        --font-base: 18px;
+    }
+
+    header {
+        flex-direction: row;
+        gap: normal;
+        padding: 0;
+    }
+
+    .logo img {
+        width: 80px;
+        margin: 1rem;
+        padding-top: 1rem;
+    }
+
+    .logo span {
+        font-size: 5rem;
+        margin-left: -2rem;
+    }
+
+    nav {
+        width: auto;
+        margin-left: auto;
+        margin-right: 1rem;
+    }
+
+    nav ul {
+        flex-wrap: nowrap;
+        justify-content: normal;
+        width: auto;
+    }
+
+    nav li {
+        padding: .8rem;
+        margin: .2rem;
+    }
+
+    nav a {
+        font-size: inherit;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 0;
+        height: 550px;
+    }
+
+    .banner {
+        min-height: auto;
+        padding: 0;
+        height: 300px;
+    }
+
+    .introduction-text,
+    .basic-info,
+    .banner-text {
+        padding: 2rem;
+    }
+
+    .introduction-text h1,
+    .basic-info h1,
+    .banner-text h1 {
+        font-size: 5rem;
+    }
+
+    .introduction-text span {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .search-form input,
+    .search-form button {
+        padding: .8rem;
+        font-size: 1.5rem;
+    }
+
+    .search-form button {
+        width: auto;
+        padding: 0.7rem;
+    }
+
+    .search-form input {
+        width: auto;
+        margin-right: -1.2rem;
+    }
+
+    .search-form {
+        flex-direction: row;
+        gap: 20px;
+        width: auto;
+        max-width: none;
+        margin-inline: 0;
+    }
+
+    .pokedex {
+        padding: 3rem 2rem;
+    }
+
+    .pokedex h2 {
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .pokedex label,
+    .trading-cards-page label {
+        display: inline;
+        margin-bottom: 0;
+    }
+
+    .sort-options,
+    .filter-options,
+    .card-sort,
+    .card-filter {
+        width: auto;
+        max-width: none;
+        padding: .2rem 1rem;
+        margin: 0 1rem 2rem 0;
+        font-size: 1rem;
+    }
+
+    .trading-cards-page label {
+        margin-left: 1rem;
+    }
+
+    .pokedex p {
+        margin-bottom: 2rem;
+    }
+
+    .pokemon-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    .pokemon-card {
+        padding: 1.5rem;
+    }
+
+    .pokemon-card__image img {
+        height: 180px;
+    }
+
+    .pokemon-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .basic-info {
+        flex-direction: row;
+        align-items: normal;
+        gap: normal;
+        padding: 5rem;
+    }
+
+    .pokemon-img,
+    .pokemon-description {
+        width: auto;
+        max-width: none;
+        height: 80%;
+        border-width: 15px;
+        margin: 2rem;
+        border-radius: 50px;
+    }
+
+    .pokemon-img img {
+        max-width: none;
+        margin: 0;
+        height: 80%;
+        width: auto;
+    }
+
+    .pokemon-description {
+        padding: 2rem;
+    }
+
+    .information-tabs {
+        display: block;
+        flex-wrap: nowrap;
+        gap: normal;
+        padding: 0;
+    }
+
+    .info-tab {
+        margin: 1rem 0 1rem -.1rem;
+        padding: 0.5rem 1rem;
+        font-size: 1.3rem;
+    }
+
+    .info-panel h3,
+    .trading-cards h2,
+    .trading-cards p {
+        margin-left: 1.5rem;
+    }
+
+    .stats-grid {
+        gap: 1.2rem;
+        padding: 1.5rem;
+    }
+
+    .stat-row {
+        grid-template-columns: 120px 40px 1fr;
+        gap: 1rem;
+    }
+
+    .stat-name,
+    .stat-value {
+        font-size: 1.1rem;
+    }
+
+    #pokemon-abilities {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+
+    .ability-card {
+        padding: 1.5rem;
+    }
+
+    #pokemon-evolutions {
+        gap: 3rem;
+        padding: 2rem;
+    }
+
+    .evolution-card img {
+        width: 250px;
+        height: 250px;
+    }
+
+    .trading-card-grid {
+        column-gap: normal;
+        row-gap: normal;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        margin: 1rem;
+    }
+
+    .card-details-button img {
+        padding: 1rem;
+    }
+
+    .card-details-dialog {
+        width: min(90%, 750px);
+        padding: 2rem;
+    }
+
+    .card-details-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+
+    .card-details-content img {
+        max-width: none;
+        display: inline;
+        margin-inline: 0;
+    }
+
+    .wishlist-heart-row {
+        top: .5rem;
+        right: 2.5rem;
+    }
+
+    .wishlist-button {
+        border-radius: 0;
+        min-width: auto;
+        min-height: auto;
+        background: none;
+        font-size: 2rem;
+        padding: 0.25rem;
+    }
+
+    .wishlist-page {
+        padding: 0;
+    }
+
+    .footer {
+        padding: 3rem 2rem 1.5rem;
+    }
+
+    .footer-content {
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 3rem;
+    }
+
+    .contact-dialog {
+        width: min(90%, 500px);
+        padding: 2rem;
+    }
+
+    .contact-dialog h2 {
+        font-size: 2rem;
+    }
+
+}
