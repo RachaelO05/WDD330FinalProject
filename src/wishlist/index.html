@@ -48,6 +48,37 @@
         
             <p id="wishlist-status" role="status"></p>
         
+            <dialog id="card-details-dialog" class="card-details-dialog" aria-labelledby="card-details-title">
+
+                <button type="button" id="close-card-details" class="close-card-details" aria-label="Close card details">
+                    &times;
+                </button>
+
+                <div class="card-details-content">
+
+                    <img id="card-details-image" alt="">
+
+                    <div class="card-details-info">
+                        <h2 id="card-details-title"></h2>
+
+                        <p>Set: <span id="card-details-set"></span></p>
+
+                        <p>Card Number:
+                            <span id="card-details-number"></span>
+                        </p>
+
+                        <p>Rarity:
+                            <span id="card-details-rarity"></span>
+                        </p>
+
+                        <p>Market Price:</p>
+                        <h3 id="card-details-price"></h3>
+                        <p id="card-details-price-source"></p>
+                    </div>
+
+                </div>
+            </dialog>
+
         </section>
     </main>
     <footer class="footer" id="main-footer"></footer>

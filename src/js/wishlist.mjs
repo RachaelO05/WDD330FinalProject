@@ -1,4 +1,5 @@
 import { getWishlist, saveWishlist } from "./storage.mjs";
+import { setupCardDetails } from "./card-details.mjs";
 
 export default class Wishlist {
     init() {
@@ -6,6 +7,7 @@ export default class Wishlist {
         this.status = document.querySelector("#wishlist-status");
 
         this.displayWishList();
+        setupCardDetails(this.wishlistContainer);
 
 
         this.wishlistContainer.addEventListener("click", event => {
@@ -69,9 +71,17 @@ export default class Wishlist {
                     </button>
                 </div>
 
+
                 <div class="trading-card-image">
-                    ${imageHTML}
+                    <button
+                        type="button"
+                        class="card-details-button"
+                        data-card-id="${card.id}"
+                        aria-label="View details for ${card.name}">
+                        ${imageHTML}
+                    </button>
                 </div>
+
 
                 <h2>${card.name}</h2>
                 <p>Card #${card.localId}</p>
