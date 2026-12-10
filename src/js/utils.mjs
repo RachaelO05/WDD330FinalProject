@@ -22,7 +22,7 @@ export async function loadHeaderFooter() {
         const logoImg = header.querySelector(".logo img");
 
         if (logoImg) {
-            logoImg.src = `${basePath}images/pokebinder-logo.png`;
+            logoImg.src = `${basePath}images/pokebinder-logo.webp`;
         }
 
         const navigationLinks = header.querySelectorAll("nav a[data-page]");

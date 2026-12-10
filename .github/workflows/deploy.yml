@@ -38,6 +38,7 @@ jobs:
         run: npm run build
         env:
           VITE_POKEAPI_URL: https://pokeapi.co/api/v2
+          VITE_TCGDEX_URL: https://api.tcgdex.net/v2/en
 
       - name: Check build output
         run: |
